@@ -1,0 +1,15 @@
+Amber Singularity 1.0
+Trevari31 | Starsector 0.98.5a-RC10
+
+First public release
+
+- Standard black holes have an animated amber accretion disk and a glowing inner rim.
+- Outer dust, ice, special and asteroid rings take on warm copper tones.
+- The original map icon shapes are retained in orange.
+- Black hole previews in hyperspace have a brighter amber rim.
+- The mod includes a TriOS icon and standard Version Checker metadata
+  with direct links to the installable ZIP and this changelog.
+
+No other mods are required. Adding and removing the mod during an
+existing campaign were tested in-game. If you used the Amber Horizon
+development build, remove its folder before installing Amber Singularity.

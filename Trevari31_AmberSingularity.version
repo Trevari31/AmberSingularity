@@ -1,0 +1,12 @@
+{
+  "masterVersionFile": "https://raw.githubusercontent.com/Trevari31/AmberSingularity/main/Trevari31_AmberSingularity.version",
+  "modName": "Amber Singularity",
+  "modVersion": {
+    "major": 1,
+    "minor": 0,
+    "patch": 0
+  },
+  "modThreadId": 0,
+  "directDownloadURL": "https://raw.githubusercontent.com/Trevari31/AmberSingularity/main/AmberSingularity_v1.0.zip",
+  "changelogURL": "https://raw.githubusercontent.com/Trevari31/AmberSingularity/main/CHANGELOG.txt"
+}

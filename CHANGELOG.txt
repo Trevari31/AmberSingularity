@@ -11,5 +11,4 @@ First public release
   with direct links to the installable ZIP and this changelog.
 
 No other mods are required. Adding and removing the mod during an
-existing campaign were tested in-game. If you used the Amber Horizon
-development build, remove its folder before installing Amber Singularity.
+existing campaign were tested in-game.

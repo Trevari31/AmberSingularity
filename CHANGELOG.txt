@@ -1,14 +1,18 @@
-Amber Singularity 1.0
-Trevari31 | Starsector 0.98.5a-RC10
+More Accurately Simulated Singularities (M.A.S.S.) 1.0.0
+First public release by Trevari31 for Starsector 0.98.5a-RC10
 
-First public release
+Black holes can have a glowing accretion disk or a dark, lensed silhouette.
+Automatic selection uses nearby dust, inward spirals and shared rings in
+multiple-star systems. You can also choose either appearance for every system.
 
-- Standard black holes have an animated amber accretion disk and a glowing inner rim.
-- Outer dust, ice, special and asteroid rings take on warm copper tones.
-- The original map icon shapes are retained in orange.
-- Black hole previews in hyperspace have a brighter amber rim.
-- The mod includes a TriOS icon and standard Version Checker metadata
-  with direct links to the installable ZIP and this changelog.
+- Rotating disks cast amber light on surrounding material.
+- Diskless black holes keep the game's lighting on surrounding objects.
+- Hyperspace jump points show the destination's disk or a lensed starfield
+  inside Starsector's purple rim.
+- Intel and starfield maps have matching amber icons.
+- All 21 settings are available through optional LunaLib or settings.json.
+- Includes a TriOS icon, Version Checker metadata and Java source.
 
-No other mods are required. Adding and removing the mod during an
-existing campaign were tested in-game.
+Extract MASS_v1.0.0.zip into Starsector/mods and enable M.A.S.S. in the
+launcher. No extra mods or new campaign are required. For the in-game
+settings menu, enable LunaLib and LazyLib.

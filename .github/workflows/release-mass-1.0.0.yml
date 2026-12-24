@@ -1,0 +1,38 @@
+name: Publish M.A.S.S. 1.0.0
+on:
+  push:
+    branches: [main]
+    paths: ['MASS_v1.0.0.zip']
+
+permissions: {}
+jobs:
+  release:
+    if: github.repository == 'Trevari31/AmberSingularity'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Check the release files and publish the verified ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          file=MASS_v1.0.0.zip
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            echo "Release v1.0.0 already exists."
+            exit 0
+          fi
+          for path in "$file" CHANGELOG.txt; do
+            gh api -H 'Accept: application/vnd.github.raw+json' \
+              "repos/$GH_REPO/contents/$path?ref=$GITHUB_SHA" > "$path"
+          done
+          echo "351a62ab8f5d88b368cb87275b09ccceff3006be66e9869238867fb1139448c5  $file" | sha256sum --check -
+          unzip -tq "$file"
+          unzip -p "$file" MASS/CHANGELOG.txt | cmp - CHANGELOG.txt
+          gh release create v1.0.0 "$file" --target "$GITHUB_SHA" --latest \
+            --title "M.A.S.S. 1.0.0 — More Accurately Simulated Singularities" \
+            --notes-file CHANGELOG.txt
+          gh release view v1.0.0 --json url,assets --jq 'select(.assets[].name == "MASS_v1.0.0.zip") | .url'

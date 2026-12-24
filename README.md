@@ -1,65 +1,85 @@
-# Amber Singularity
+# More Accurately Simulated Singularities (M.A.S.S.)
 
-**A black hole visual mod for Starsector** · v1.0 · by Trevari31
+**A visual mod for Starsector 0.98.5a-RC10** · Version 1.0.0 · By Trevari31
 
-[**Download AmberSingularity_v1.0.zip**](https://raw.githubusercontent.com/Trevari31/AmberSingularity/main/AmberSingularity_v1.0.zip) · [Changelog](./CHANGELOG.txt) · [Installation](#installation) · [Settings](#settings)
+[**Download M.A.S.S. 1.0.0**](./MASS_v1.0.0.zip?raw=true) · [Installation](#installation) · [Settings](#settings) · [Changelog](./CHANGELOG.txt)
 
-![A black hole with a thin white-hot rim, an amber spiral disk and concentric rings of dust against a dark starfield](./preview.png)
+![A black hole with a narrow bright rim, a luminous amber disk and surrounding bands of dust](./preview.png)
 
-*Simulated preview using the v1.0 artwork. The layout of the outer rings varies by system.*
+*Simulated view of an accreting black hole. Outer rings vary by system.*
 
-Amber Singularity replaces the purple glow around standard black holes with a rotating amber accretion disk. The bright inner rim gives way to copper spiral arms and warm dust, ice and asteroid rings. The center stays black.
+Watch a black hole through a jump point before you fly in. You might see a bright disk of amber gas turning around a black center. At another jump point, the first sign of a black hole might be the way the stars bend as you move the camera.
 
-Look for the amber rim inside black hole jump points in hyperspace. The jump point itself stays purple. Map icons keep their familiar silhouettes in orange.
+## What determines the view?
 
-| At a glance | Details |
-|---|---|
-| Starsector | 0.98.5a-RC10 |
-| Required mods | None |
-| Existing campaigns | Adding and removing the mod mid-save were both tested in-game |
-| Gameplay | Gravity, hazards, orbits and campaign balance stay the same |
+In **Automatic** mode, M.A.S.S. looks at the dust around each black hole. Nearby bands, spirals that reach the center, and belts shared with a companion can give it an accretion disk. A distant belt alone can leave it diskless. This is a visual approximation based on the system Starsector generated.
+
+- **Accreting black holes** have a rotating disk, a bright inner rim and a moving halo. Nearby dust and debris catch the amber light. Rotation follows local motion where the game provides it.
+- **Diskless black holes** bend the background around a dark center. Surrounding objects keep Starsector's lighting.
+- **Hyperspace windows** show the same disk choice as the destination. Both types use the game's purple rim and match a typical yellow-star window when one is available. Pan across a diskless window to see the lensing.
+- **Intel and starfield maps** use amber spiral icons with separate size controls.
 
 ## Installation
 
-**TriOS** — Install the [mod ZIP](https://raw.githubusercontent.com/Trevari31/AmberSingularity/main/AmberSingularity_v1.0.zip) in TriOS. The amber spiral icon identifies the mod. TriOS can check for updates, display the changelog and download the current version using standard Version Checker metadata. TriOS is optional.
+1. Extract the ZIP into the Starsector `mods` folder. Check that `Starsector/mods/MASS/mod_info.json` exists.
+2. Enable **More Accurately Simulated Singularities (M.A.S.S.)** in the launcher.
+3. Start a new campaign or load an existing save. No additional mods are required.
 
-**Manual install**
-
-1. Close Starsector and the launcher. Download [AmberSingularity_v1.0.zip](https://raw.githubusercontent.com/Trevari31/AmberSingularity/main/AmberSingularity_v1.0.zip).
-2. Extract the archive and place the **AmberSingularity** folder in **Starsector/mods**.
-3. Check that the file path is `Starsector/mods/AmberSingularity/mod_info.json`.
-4. Enable **Amber Singularity** in the launcher and load your campaign.
-
-To remove the mod, use **Save Copy** to keep a backup, exit the game and disable Amber Singularity in the launcher. Reload the campaign and check that the usual visuals have returned.
+You can add or disable M.A.S.S. mid-campaign. The effects are temporary and the mod clears its visual entities before saving. It leaves system generation, travel rules, orbits and combat unchanged.
 
 ## Settings
 
-Close the game before editing `AmberSingularity/data/config/settings.json`. Restart the game to apply changes. Find the key ending in the suffix below and change only its value.
+For the in-game menu, enable **LunaLib** and its dependency **LazyLib**. Open **Mod Settings**, choose **More Accurately Simulated Singularities**, then save your changes. They apply on the next campaign update, even while paused. Reopen the map to refresh its icons.
 
-| Key suffix | Default | Effect |
+Without LunaLib, close Starsector and edit `data/config/settings.json` inside the mod folder. Leave the graphics entries intact. Each key below starts with `trevari31Mass`. For example, `trevari31MassDiskMode` is the disk selection. Saved LunaLib values take priority when available.
+
+| Black holes | Default | Effect |
 |---|---|---|
-| `Halo` | `true` | Adds a moving highlight around the horizon. Turn it off to keep the spiral disk alone. |
-| `RingFilter` | `true` | Tints the outer rings. If you see unusual colors with another graphics mod, try turning this off. Some purple may return. |
-| `JumpLight` | `true` | Brightens the miniature black hole seen inside jump points. |
-| `ReverseFlow` | `false` | Reverses disk rotation when enabled. |
+| DiskMode | 0 | Choose automatically (0), always show a disk (1) or always show a diskless hole (2). Also controls the view through jump points. |
+| DiskLimit | 12 | Maximum gap to dust in black hole radii, from 1 to 36. A tagged disk or a spiral that reaches the center still qualifies. |
+| DiskSpeed | 1.0 | Rotation multiplier from 0 to 3. Set to 0 to freeze rotation in both views. |
+| ReverseFlow | false | Reverse the inferred direction of rotation. |
+| Lensing | true | Bend the in-system background. |
+| LensStrength | 2.5 | Set lensing strength from 0.5 to 5 in both views. |
+
+| Lighting | Default | Effect |
+|---|---|---|
+| Bloom | true | Soften highlights around the brightest parts of the disk. |
+| BloomStrength | 1.0 | Set bloom intensity from 0.1 to 2. |
+| Halo | true | Show the moving light around an accreting black hole. |
+| HaloStrength | 1.0 | Set halo intensity from 0.1 to 2. |
+| AmberLighting | true | Light surrounding material with the disk's amber tint. |
+| RingFilter | true | Refine the color of illuminated dust and debris. Turn off for a simpler tint. Requires amber lighting. |
+| SoftenOverlap | false | Reduce opacity where secondary debris bands overlap. The default keeps their original opacity. |
+
+| Hyperspace | Default | Effect |
+|---|---|---|
+| JumpLight | true | Enable black hole window changes. |
+| PortalImages | true | Show animated interiors. Disable for a simple amber preview. Requires window changes. |
+| MatchYellowStar | true | Match a typical yellow-star opening. Disable for native black hole sizing. Requires animated interiors. |
+| PortalLens | true | Bend stars in a diskless window as the camera moves. Requires animated interiors. |
+
+| Maps and logs | Default | Effect |
+|---|---|---|
+| MapScale | 1.0 | Scale Intel map icons from 0.5 to 1.5. |
+| StarscapeScale | 1.0 | Scale starfield icons from 0.5 to 1.5. |
+| IconBrightness | 1.0 | Adjust both icons from 0.35 to 1. |
+| Diagnostics | false | Log disk selection and window sizing. Search `starsector-core/starsector.log` for `M.A.S.S.` |
 
 ## Compatibility and feedback
 
-The mod targets the standard `black_hole` type. Custom black holes may keep their own artwork. Overhauls that also change black holes, rings or lighting can affect the result.
+M.A.S.S. targets Starsector's standard `black_hole` type. Custom stellar bodies may keep their own appearance. Mods that replace the same icons, edit black hole visuals or apply screen effects can change the result. For unusual ring colors, try turning off **Ring color filter**.
 
-If something looks off, open a GitHub issue with your Starsector version, a screenshot, your other visual mods and where you saw it (in-system, in hyperspace or on the map).
+To report a problem, include a screenshot, your game and mod versions, other graphics mods and where you saw it. For a disk selection issue, include the system name and any nearby rings or companion stars.
 
 ## Credits
 
-Created and tested by **Trevari31**. The mod uses recolored Starsector icons and ring textures. AI tools assisted with the code and artwork, including the spiral disk. Starsector is by Fractal Softworks.
+Created by **Trevari31**. Starsector and the original ring and icon artwork are by **Fractal Softworks**. M.A.S.S. uses recolored artwork and the game's own jump point effects. AI tools assisted with the code and disk artwork. Java source is included in `src/trevari31mass`.
 
-<details>
-<summary>Verify the v1.0 download</summary>
+## Verify the download
 
-SHA-256 of <code>AmberSingularity_v1.0.zip</code>
+SHA-256 for `MASS_v1.0.0.zip`
 
 ```text
-8adf687c3779f994844195e07fd324157050590b7f8e49255aa389c1c9396811
+351a62ab8f5d88b368cb87275b09ccceff3006be66e9869238867fb1139448c5
 ```
-
-</details>

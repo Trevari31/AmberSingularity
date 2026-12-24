@@ -2,7 +2,7 @@ name: Publish M.A.S.S. 1.0.0
 on:
   push:
     branches: [main]
-    paths: ['MASS_v1.0.0.zip']
+    paths: ['MASS_v1.0.0.zip', '.github/workflows/release-mass-1.0.0.yml']
 
 permissions: {}
 jobs:
@@ -26,8 +26,8 @@ jobs:
             exit 0
           fi
           for path in "$file" CHANGELOG.txt; do
-            gh api -H 'Accept: application/vnd.github.raw+json' \
-              "repos/$GH_REPO/contents/$path?ref=$GITHUB_SHA" > "$path"
+            curl --fail --silent --show-error --location --retry 3 --output "$path" \
+              "https://raw.githubusercontent.com/$GH_REPO/$GITHUB_SHA/$path"
           done
           echo "351a62ab8f5d88b368cb87275b09ccceff3006be66e9869238867fb1139448c5  $file" | sha256sum --check -
           unzip -tq "$file"
@@ -35,4 +35,7 @@ jobs:
           gh release create v1.0.0 "$file" --target "$GITHUB_SHA" --latest \
             --title "M.A.S.S. 1.0.0 — More Accurately Simulated Singularities" \
             --notes-file CHANGELOG.txt
-          gh release view v1.0.0 --json url,assets --jq 'select(.assets[].name == "MASS_v1.0.0.zip") | .url'
+          mkdir verification
+          gh release download v1.0.0 --pattern "$file" --dir verification
+          cmp "$file" "verification/$file"
+          gh release view v1.0.0 --json url --jq '.url'
